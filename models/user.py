@@ -73,3 +73,22 @@ class User:
             if conn is not None:
                 cursor.close()
                 conn.close()
+
+    def checkType(self):
+        conn = None
+        try:
+            conn = conexao.conectar_banco()
+            cursor = conn.cursor(dictionary=True)
+
+            sql = "SELECT tipo FROM usuario WHERE id_usuario = %s"
+
+            cursor.execute(sql, [self.id])
+            usuario = cursor.fetchone()
+
+            if usuario['tipo'] == 'admin':
+                return "admin"
+            elif usuario['tipo'] == 'comum':
+                return "comum"
+
+        except Exception as e:
+            raise Exception("Tipo de usuárioo não encontrado") from e

@@ -1,5 +1,4 @@
 from models.user import User
-from functions import conexao
 from datetime import datetime
 
 class UserController:
@@ -22,3 +21,17 @@ class UserController:
             return True, "Login realizado com sucesso!"
         except (TypeError, RuntimeError) as e:
             return False, str(e)
+
+    def checkType(self, id):
+        user = User(id=id)
+
+        try:
+            user.checkType()
+            if user.checkType() == "admin":
+                return "admin"
+            elif user.checkType() == "comum":
+                return "comum"
+            else:
+                return "None"
+        except Exception as e:
+            return str(e)

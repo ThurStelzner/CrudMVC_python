@@ -1,5 +1,5 @@
 from controller.userController import UserController
-from functions.conexao import sessao
+from view.home import home
 
 def login():
     while True:
@@ -13,8 +13,7 @@ def login():
 
         if ok:
             print(f"[SUCESSO] {msg}")
-            print(sessao)
-            return
+            return home()
         else:
             print(f"[ERRO] {msg}")
 
