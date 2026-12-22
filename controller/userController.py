@@ -13,3 +13,12 @@ class UserController:
             return False, str(e)
         except RuntimeError as e:
             return False, str(e)
+
+    def login(self, email, senha):
+        user = User(email=email, senha=senha)
+
+        try:
+            user.login()
+            return True, "Login realizado com sucesso!"
+        except (TypeError, RuntimeError) as e:
+            return False, str(e)

@@ -10,3 +10,10 @@ def conectar_banco():
         )
     except mysql.connector.Error as e:
         raise RuntimeError("Não foi possível conectar ao banco.") from e
+
+sessao = {
+    'id_usuario' : None,
+    'nome' : None,
+    'email' : None,
+    'criado_em' : None,
+}

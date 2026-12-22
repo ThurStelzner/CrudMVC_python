@@ -2,10 +2,12 @@ from functions import conexao
 import mysql.connector as mysql
 from datetime import datetime
 from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError, InvalidHashError
+from functions.conexao import sessao
 
 class User:
 
-    def __init__(self, nome, email, senha, senhaConfirm, criado_em=None, id=None):
+    def __init__(self, nome=None, email=None, senha=None, senhaConfirm=None, criado_em=None, id=None):
         self.nome = nome
         self.email = email
         self.senha = senha
@@ -40,6 +42,33 @@ class User:
             raise RuntimeError("Não foi possível cadastrar o usuário.") from e
         except RuntimeError as e:
             raise RuntimeError("Erro ao conectar ao banco de dados.") from e
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()
+
+    def login(self):
+        conn = None
+        try:
+            conn = conexao.conectar_banco()
+            cursor = conn.cursor(dictionary=True)
+
+            sql = "SELECT * FROM usuario WHERE email=%s"
+
+            cursor.execute(sql, [self.email])
+            usuario = cursor.fetchone()
+
+            if usuario != {}:
+                senhaBanco = usuario['senha']
+
+                PasswordHasher().verify(senhaBanco, self.senha)
+
+                sessao['id_usuario'] = usuario['id_usuario']
+                sessao['nome'] = usuario['nome']
+                sessao['email'] = usuario['email']
+                sessao['criado_em'] = str(usuario['criado_em'])
+        except (TypeError, VerifyMismatchError, InvalidHashError) as e:
+            raise TypeError("Email ou senha incorretos.") from e
         finally:
             if conn is not None:
                 cursor.close()
