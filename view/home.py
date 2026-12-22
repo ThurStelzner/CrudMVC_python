@@ -1,6 +1,7 @@
 from functions.conexao import sessao
 from controller.userController import UserController
 from view.produto import cadastro
+from view.produto import update
 
 def home():
     while True:
@@ -14,12 +15,15 @@ def home():
             if tipo == "admin":
                 print(f"Olá, {sessao['nome']} {tipo}")
                 print("1. Cadastrar produto")
+                print("2. Atualizar produto")
 
                 r = input("Escolha um opção: ")
 
                 match r:
                     case "1":
                         cadastro.cadastro()
+                    case "2":
+                        update.update()
 
             elif tipo == "comum":
                 print(f"Olá, {sessao['nome']}")

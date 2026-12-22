@@ -1,6 +1,6 @@
 from functions import conexao
 from datetime import datetime
-
+from mysql.connector import IntegrityError
 class Produto:
 
     def __init__(self, nome=None, preco=None, descricao=None, criado_em=None, id_usuario=None, id_produto=None):
@@ -34,3 +34,46 @@ class Produto:
             if conn is not None:
                 cursor.close()
                 conn.close()
+
+    def update(self):
+        conn = None
+        try:
+            conn = conexao.conectar_banco()
+            cursor = conn.cursor()
+
+            cursor.execute("SELECT id_produto FROM produto WHERE id_produto = %s",
+                            (self.id_produto,),
+                            )
+            if cursor.fetchone() is None:
+                raise ValueError("Produto não encontrado.")
+
+            if self.preco <= 0:
+                raise ValueError("O preço deve ser maior do que zero.")
+
+            sql = "UPDATE produto SET id_usuario = %s, nome = %s, preco = %s, descricao = %s WHERE id_produto = %s"
+
+            valores = [self.id_usuario, self.nome, self.preco, self.descricao, self.id_produto]
+
+            cursor.execute(sql, valores)
+            conn.commit()
+        except IntegrityError as e:
+            raise IntegrityError("Erro ao atualizar produto.") from e
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()
+
+    def readAll(self):
+        conn = None
+        try:
+            conn = conexao.conectar_banco()
+            cursor = conn.cursor(dictionary=True)
+
+            sql = "SELECT * FROM produto"
+
+            cursor.execute(sql)
+            produtos = cursor.fetchall()
+
+            return produtos
+        except Exception as e:
+            raise e

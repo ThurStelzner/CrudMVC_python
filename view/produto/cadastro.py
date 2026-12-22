@@ -23,7 +23,7 @@ def cadastro():
                 return
             else:
                 print(f"[ERRO] {msg}")
-        except ValueError:
-            print("[ERRO] Preço inválido.")
+        except Exception as e:
+            print(f"[ERRO] {e}.")
 if __name__ == "__main__":
     cadastro()
