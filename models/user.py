@@ -24,6 +24,9 @@ class User:
             if not "@" in self.email or not "." in self.email:
                 raise ValueError("Email inválido.")
 
+            if len(self.senha) <= 3:
+                raise ValueError("A senha deve ser maior que 3 caracteres.")
+
             if self.senhaConfirm != self.senha:
                 raise ValueError("As senhas não coincidem.")
 

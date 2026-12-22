@@ -8,9 +8,7 @@ class UserController:
         try:
             user.create()
             return True, "Usuário cadastrado com sucesso!"  
-        except ValueError as e:
-            return False, str(e)
-        except RuntimeError as e:
+        except (ValueError, RuntimeError) as e:
             return False, str(e)
 
     def login(self, email, senha):
