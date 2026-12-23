@@ -30,6 +30,10 @@ class Estoque:
             conn.commit()
         except Exception as e:
             raise Exception("Erro ao inserir produto ao estoque.")
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()
 
     def update(self):
         conn = None
@@ -51,6 +55,10 @@ class Estoque:
             conn.commit()
         except Exception as e:
             raise Exception("Não foi possível atualizar produto em estoque.") from e
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()
 
     def readAll(self):
         conn = None
@@ -71,3 +79,7 @@ class Estoque:
             return estoque
         except Exception as e:
             raise Exception("Erro ao listar estoque.") from e
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()

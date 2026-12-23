@@ -65,7 +65,7 @@ class User:
             cursor.execute(sql, [self.email])
             usuario = cursor.fetchone()
 
-            if usuario != {}:
+            if usuario is not None:
                 senhaBanco = usuario['senha']
 
                 PasswordHasher().verify(senhaBanco, self.senha)

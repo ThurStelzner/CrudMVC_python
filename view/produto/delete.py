@@ -21,6 +21,7 @@ def delete():
                 print("=" * 30)
             else:
                 print(f"[ERRO] {produtos}")
+                return
 
             id = int(input("Escolha o ID pro produto para ser excluido: ").strip())
             conf = input("Digite EXCLUIR para confirmar a exclusão: ").strip()

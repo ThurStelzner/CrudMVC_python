@@ -22,6 +22,7 @@ def update():
                 print("=" * 30)
             else:
                 print(f"[ERRO] {produtos}")
+                return
 
             id = int(input("Digite o ID do produto: ").strip())
             nome = input("Digite o nome do produto: ").strip()

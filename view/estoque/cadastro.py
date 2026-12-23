@@ -8,7 +8,7 @@ def cadastro():
             
             if not produtos:
                 print(f"[ALERTA] Nenhum produto cadastrado ainda.")
-                continue
+                return
 
             if ok:
                 for produto in produtos:

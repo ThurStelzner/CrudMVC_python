@@ -105,9 +105,6 @@ class Produto:
                 if cursor.fetchone() is None:
                     raise ValueError("Produto não encontrado.")
 
-                conn = conexao.conectarBanco()
-                cursor = conn.cursor()
-
                 sql = "DELETE FROM produto WHERE id_produto = %s"
 
                 cursor.execute(sql, [self.id_produto])

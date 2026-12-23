@@ -24,10 +24,10 @@ class UserController:
         user = User(id=id)
 
         try:
-            user.checkType()
-            if user.checkType() == "admin":
+            tipo = user.checkType()
+            if tipo == "admin":
                 return "admin"
-            elif user.checkType() == "comum":
+            elif tipo == "comum":
                 return "comum"
             else:
                 return "None"

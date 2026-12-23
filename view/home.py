@@ -48,6 +48,7 @@ def home():
                             print("=" * 30)
                         else:
                             print(f"[ERRO] {produtos}")
+                            continue
                     case "4":
                         delete.delete()
                     case "5":
