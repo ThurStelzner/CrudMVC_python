@@ -27,3 +27,12 @@ class ProdutoController:
             return True, produtos
         except (RuntimeError) as e:
             return False, str(e)
+
+    def delete(self, id_produto, conf):
+        produto = Produto(id_produto=id_produto)
+
+        try:
+            produto.delete(conf)
+            return True, "Produto excluido com sucesso!"
+        except Exception as e:
+            return False, str(e)

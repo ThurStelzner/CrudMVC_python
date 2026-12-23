@@ -6,7 +6,7 @@ def cadastro():
         try:
             nome = input("Digite o nome do produto: ").strip()
             descricao = input("Descreva o produto: ").strip()
-            preco = float(input("Digite o preco do produto: ").strip())
+            preco = float(input("Digite o preco do produto: ").strip().replace(",", "."))
             id = sessao['id_usuario']
 
             print(sessao['id_usuario'])

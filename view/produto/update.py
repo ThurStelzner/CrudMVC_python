@@ -21,12 +21,12 @@ def update():
                     print(f"Criado Em: {produto['criado_em']}")
                 print("=" * 30)
             else:
-                print(f"[ERRO] {msg}")
+                print(f"[ERRO] {produtos}")
 
-            id = int(input("Digite o ID do produto: "))
+            id = int(input("Digite o ID do produto: ").strip())
             nome = input("Digite o nome do produto: ").strip()
             descricao = input("Descreva o produto: ").strip()
-            preco = float(input("Digite o preco do produto: ").strip())
+            preco = float(input("Digite o preco do produto: ").strip().replace(",", "."))
 
             ok, msg = ProdutoController().update(
                 id,

@@ -3,6 +3,7 @@ from controller.userController import UserController
 from controller.produtoController import ProdutoController
 from view.produto import cadastro
 from view.produto import update
+from view.produto import delete
 
 def home():
     while True:
@@ -18,8 +19,9 @@ def home():
                 print("1. Cadastrar produto")
                 print("2. Atualizar produto")
                 print("3. Listar produtos")
+                print("4. Exluir produto")
 
-                r = input("Escolha um opção: ")
+                r = input("Escolha um opção: ").strip()
 
                 match r:
                     case "1":
@@ -32,7 +34,7 @@ def home():
                         if not produtos:
                             print(f"[ALERTA] Nenhum produto cadastrado ainda.")
                             continue
-                        
+
                         if ok:
                             for produto in produtos:
                                 print("=" * 30)
@@ -45,6 +47,8 @@ def home():
                             print("=" * 30)
                         else:
                             print(f"[ERRO] {produtos}")
+                    case "4":
+                        delete.delete()
 
             elif tipo == "comum":
                 print(f"Olá, {sessao['nome']}")

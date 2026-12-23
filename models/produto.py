@@ -82,3 +82,37 @@ class Produto:
             return produtos
         except Exception as e:
             raise Exception("Ocorreu um erro ao listar os produtos.") from e
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()
+
+    def delete(self, conf):
+        conn = None
+        if conf == "EXCLUIR":
+            try:
+                conn = conexao.conectar_banco()
+                cursor = conn.cursor()
+
+                cursor.execute("SELECT id_produto FROM produto WHERE id_produto = %s",
+                    (self.id_produto,),
+                    )
+                if cursor.fetchone() is None:
+                    raise ValueError("Produto não encontrado.")
+
+                conn = conexao.conectar_banco()
+                cursor = conn.cursor()
+
+                sql = "DELETE FROM produto WHERE id_produto = %s"
+
+                cursor.execute(sql, [self.id_produto])
+                conn.commit()
+
+            except IntegrityError as e:
+                raise IntegrityError("Não foi possível excluir produto.") from e
+            finally:
+                if conn is not None:
+                    cursor.close()
+                    conn.close()
+        else:
+            raise ValueError("Valor digitado não corresponde a confirmação.")
