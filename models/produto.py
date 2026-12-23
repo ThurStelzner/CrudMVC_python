@@ -69,11 +69,16 @@ class Produto:
             conn = conexao.conectar_banco()
             cursor = conn.cursor(dictionary=True)
 
-            sql = "SELECT * FROM produto"
+            sql = """
+                SELECT p.*, u.nome AS nome_usuario 
+                FROM produto AS p
+                INNER JOIN usuario AS u
+                ON u.id_usuario = p.id_usuario
+            """
 
             cursor.execute(sql)
             produtos = cursor.fetchall()
 
             return produtos
         except Exception as e:
-            raise e
+            raise Exception("Ocorreu um erro ao listar os produtos.") from e

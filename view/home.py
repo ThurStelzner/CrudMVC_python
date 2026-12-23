@@ -1,5 +1,6 @@
 from functions.conexao import sessao
 from controller.userController import UserController
+from controller.produtoController import ProdutoController
 from view.produto import cadastro
 from view.produto import update
 
@@ -16,6 +17,7 @@ def home():
                 print(f"Olá, {sessao['nome']} {tipo}")
                 print("1. Cadastrar produto")
                 print("2. Atualizar produto")
+                print("3. Listar produtos")
 
                 r = input("Escolha um opção: ")
 
@@ -24,6 +26,25 @@ def home():
                         cadastro.cadastro()
                     case "2":
                         update.update()
+                    case "3":
+                        ok, produtos = ProdutoController().readAll()
+
+                        if not produtos:
+                            print(f"[ALERTA] Nenhum produto cadastrado ainda.")
+                            continue
+                        
+                        if ok:
+                            for produto in produtos:
+                                print("=" * 30)
+                                print(f"ID: {produto['id_produto']}")
+                                print(f"Nome: {produto['nome']}")
+                                print(f"Descrição: {produto['descricao']}")
+                                print(f"Preço: {produto['preco']}")
+                                print(f"Atualizado por: {produto['nome_usuario']}")
+                                print(f"Criado Em: {produto['criado_em']}")
+                            print("=" * 30)
+                        else:
+                            print(f"[ERRO] {produtos}")
 
             elif tipo == "comum":
                 print(f"Olá, {sessao['nome']}")
