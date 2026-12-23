@@ -1,5 +1,6 @@
 from view.estoque import cadastro
 from view.estoque import update
+from view.estoque import delete 
 from controller.estoqueController import EstoqueController
 
 def home():
@@ -9,6 +10,7 @@ def home():
             print("1. Inserir produto ao estoque")
             print("2. Atualizar produtos em estoque")
             print("3. Listar produtos em estoque")
+            print("4. Excluir produto em estoque")
             print("=" * 17)
 
             r = input("Escolha uma opção: ").strip()
@@ -21,13 +23,18 @@ def home():
                 case "3":
                     ok, estoque = EstoqueController().readAll()
 
+                    if not estoque:
+                        print("[ALERTA] Nenhum item cadastrado no estoque.")
+
                     if ok:
                         for item in estoque:
-                            print("-" * 70)
+                            print("-" * 100)
                             print(f"Nome: {item['nome']} | Quantidade: {item['quantidade']} | Preço(uni): R${item['preco']} | Total: R${item['preco'] * item['quantidade']} | Criado Em: {item['criado_em']}")
-                            print("-" * 70)
+                            print("-" * 100)
                     else:
                         print(f"[ERRO] {estoque}")
+                case "4":
+                    delete.delete()
         except Exception as e:
             print(f"[ERRO] Erro inesperado: {e}")
 

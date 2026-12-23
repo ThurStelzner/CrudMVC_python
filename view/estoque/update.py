@@ -4,14 +4,17 @@ def update():
     while True:
         ok, estoque = EstoqueController().readAll()
 
+        if not estoque:
+            print("[ALERTA] Nenhum item cadastrado no estoque.")
+
         if ok:
             for item in estoque:
-                print("-" * 70)
+                print("-" * 100)
                 print(f"ID: {item['id_estoque']} | Nome: {item['nome']} | Quantidade: {item['quantidade']} | Preço(uni): R${item['preco']} | Total: R${item['preco'] * item['quantidade']} | Criado Em: {item['criado_em']}")
-                print("-" * 70)
+                print("-" * 100)
         else:
             print(f"[ERRO] {estoque}")
-            
+
         try:
             id = int(input("Digite o ID do item que deseja modificar: ").strip())
             quantidade = int(input("Digite a nova quantidade do produto em estoque: ").strip())

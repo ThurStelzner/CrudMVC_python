@@ -65,15 +65,17 @@ class User:
             cursor.execute(sql, [self.email])
             usuario = cursor.fetchone()
 
-            if usuario is not None:
-                senhaBanco = usuario['senha']
+            if usuario is None:
+                raise VerifyMismatchError("Email ou senha incorretos.")
+            
+            senhaBanco = usuario['senha']
 
-                PasswordHasher().verify(senhaBanco, self.senha)
+            PasswordHasher().verify(senhaBanco, self.senha)
 
-                sessao['id_usuario'] = usuario['id_usuario']
-                sessao['nome'] = usuario['nome']
-                sessao['email'] = usuario['email']
-                sessao['criado_em'] = str(usuario['criado_em'])
+            sessao['id_usuario'] = usuario['id_usuario']
+            sessao['nome'] = usuario['nome']
+            sessao['email'] = usuario['email']
+            sessao['criado_em'] = str(usuario['criado_em'])
         except (TypeError, VerifyMismatchError, InvalidHashError) as e:
             raise TypeError("Email ou senha incorretos.") from e
         finally:

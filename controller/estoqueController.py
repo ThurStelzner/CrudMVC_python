@@ -19,6 +19,15 @@ class EstoqueController:
         except Exception as e:
             return False, str(e)
 
+    def delete(self, id_estoque, conf):
+        estoque = Estoque(id_estoque=id_estoque)
+
+        try:
+            estoque.delete(conf)
+            return True, "Item excluido do estoque com sucesso!"
+        except Exception as e:
+            return False, str(e)
+
     def readAll(self):
         try:
             estoque = Estoque().readAll()
