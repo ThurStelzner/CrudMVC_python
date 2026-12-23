@@ -1,4 +1,4 @@
-from models.estoque import Estoque
+from model.estoque import Estoque
 
 class EstoqueController:
     def create(self, id_produto, quantidade):

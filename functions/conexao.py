@@ -1,6 +1,6 @@
 import mysql.connector
 
-def conectar_banco():
+def conectarBanco():
     try:
         return mysql.connector.connect(
             host="localhost",

@@ -23,7 +23,7 @@ def home():
                 print("4. Excluir produto")
                 print("5. Gerenciar Estoque")
 
-                r = input("Escolha um opção: ").strip()
+                r = input("Escolha uma opção: ").strip()
 
                 match r:
                     case "1":
@@ -53,6 +53,8 @@ def home():
                         delete.delete()
                     case "5":
                         index.home()
+                    case _:
+                        print("[ERRO] Opção inválida.")
 
             elif tipo == "comum":
                 print(f"Olá, {sessao['nome']}")

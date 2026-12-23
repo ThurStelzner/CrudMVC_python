@@ -12,7 +12,7 @@ class Estoque:
     def create(self):
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
             cursor.execute("SELECT id_produto FROM produto WHERE id_produto = %s", 
@@ -34,7 +34,7 @@ class Estoque:
     def readAll(self):
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
             sql = """

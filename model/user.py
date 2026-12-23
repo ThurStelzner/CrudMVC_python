@@ -19,7 +19,7 @@ class User:
     def create(self): # depois adicionar o conf senha
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
             if self.nome == "":
@@ -57,7 +57,7 @@ class User:
     def login(self):
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor(dictionary=True)
 
             sql = "SELECT * FROM usuario WHERE email=%s"
@@ -84,7 +84,7 @@ class User:
     def checkType(self):
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor(dictionary=True)
 
             sql = "SELECT tipo FROM usuario WHERE id_usuario = %s"

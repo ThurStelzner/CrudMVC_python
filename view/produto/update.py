@@ -26,7 +26,7 @@ def update():
             id = int(input("Digite o ID do produto: ").strip())
             nome = input("Digite o nome do produto: ").strip()
             descricao = input("Descreva o produto: ").strip()
-            preco = float(input("Digite o preco do produto: ").strip())
+            preco = float(input("Digite o preco do produto: ").strip().replace(",", "."))
 
             ok, msg = ProdutoController().update(
                 id,
@@ -41,7 +41,7 @@ def update():
                 return
             else:
                 print(f"[ERRO] {msg}")
-        except (ValueError):
+        except ValueError:
             print(f"[ERRO] Valor inválido.")
 
 if __name__ == "__main__":

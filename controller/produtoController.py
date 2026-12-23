@@ -1,4 +1,4 @@
-from models.produto import Produto
+from model.produto import Produto
 
 class ProdutoController:
     def create(self, id_usuario, nome, preco, descricao):

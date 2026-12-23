@@ -1,4 +1,4 @@
-from models.user import User
+from model.user import User
 from datetime import datetime
 
 class UserController:

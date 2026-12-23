@@ -15,7 +15,7 @@ class Produto:
     def create(self):
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
             if self.nome == "":
@@ -40,7 +40,7 @@ class Produto:
     def update(self):
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
             cursor.execute("SELECT id_produto FROM produto WHERE id_produto = %s",
@@ -71,7 +71,7 @@ class Produto:
     def readAll(self):
         conn = None
         try:
-            conn = conexao.conectar_banco()
+            conn = conexao.conectarBanco()
             cursor = conn.cursor(dictionary=True)
 
             sql = """
@@ -96,7 +96,7 @@ class Produto:
         conn = None
         if conf == "EXCLUIR":
             try:
-                conn = conexao.conectar_banco()
+                conn = conexao.conectarBanco()
                 cursor = conn.cursor()
 
                 cursor.execute("SELECT id_produto FROM produto WHERE id_produto = %s",
@@ -105,7 +105,7 @@ class Produto:
                 if cursor.fetchone() is None:
                     raise ValueError("Produto não encontrado.")
 
-                conn = conexao.conectar_banco()
+                conn = conexao.conectarBanco()
                 cursor = conn.cursor()
 
                 sql = "DELETE FROM produto WHERE id_produto = %s"
