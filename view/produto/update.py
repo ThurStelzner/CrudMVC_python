@@ -26,7 +26,7 @@ def update():
             id = int(input("Digite o ID do produto: ").strip())
             nome = input("Digite o nome do produto: ").strip()
             descricao = input("Descreva o produto: ").strip()
-            preco = float(input("Digite o preco do produto: ").strip().replace(",", "."))
+            preco = float(input("Digite o preco do produto: ").strip())
 
             ok, msg = ProdutoController().update(
                 id,

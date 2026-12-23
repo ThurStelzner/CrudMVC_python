@@ -21,6 +21,9 @@ class User:
             conn = conexao.conectar_banco()
             cursor = conn.cursor()
 
+            if self.nome == "":
+                raise ValueError("Nome inválido.")
+
             if not "@" in self.email or not "." in self.email:
                 raise ValueError("Email inválido.")
 

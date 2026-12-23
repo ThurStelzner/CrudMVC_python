@@ -18,6 +18,9 @@ class Produto:
             conn = conexao.conectar_banco()
             cursor = conn.cursor()
 
+            if self.nome == "":
+                raise ValueError("O produto precisa ter um nome.")
+
             if self.preco <= 0:
                 raise ValueError("O preço deve ser maior do que zero.")
 
@@ -29,7 +32,6 @@ class Produto:
             conn.commit()
         except Exception as e:
             raise e
-
         finally:
             if conn is not None:
                 cursor.close()
@@ -46,6 +48,9 @@ class Produto:
                             )
             if cursor.fetchone() is None:
                 raise ValueError("Produto não encontrado.")
+
+            if self.nome == "":
+                raise ValueError("O produto precisa ter um nome.")
 
             if self.preco <= 0:
                 raise ValueError("O preço deve ser maior do que zero.")

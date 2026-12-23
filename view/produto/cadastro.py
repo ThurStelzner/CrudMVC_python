@@ -6,10 +6,8 @@ def cadastro():
         try:
             nome = input("Digite o nome do produto: ").strip()
             descricao = input("Descreva o produto: ").strip()
-            preco = float(input("Digite o preco do produto: ").strip().replace(",", "."))
+            preco = float(input("Digite o preco do produto: ").strip())
             id = sessao['id_usuario']
-
-            print(sessao['id_usuario'])
 
             ok, msg = ProdutoController().create(
                 id,
@@ -23,6 +21,8 @@ def cadastro():
                 return
             else:
                 print(f"[ERRO] {msg}")
+        except ValueError:
+            print("[ERRO] Preço inválido.")
         except Exception as e:
             print(f"[ERRO] {e}.")
 if __name__ == "__main__":
