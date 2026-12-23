@@ -44,8 +44,8 @@ class Produto:
             cursor = conn.cursor()
 
             cursor.execute("SELECT id_produto FROM produto WHERE id_produto = %s",
-                            (self.id_produto,),
-                            )
+                        (self.id_produto,),
+                        )
             if cursor.fetchone() is None:
                 raise ValueError("Produto não encontrado.")
 

@@ -4,6 +4,7 @@ from controller.produtoController import ProdutoController
 from view.produto import cadastro
 from view.produto import update
 from view.produto import delete
+from view.estoque import index
 
 def home():
     while True:
@@ -19,7 +20,8 @@ def home():
                 print("1. Cadastrar produto")
                 print("2. Atualizar produto")
                 print("3. Listar produtos")
-                print("4. Exluir produto")
+                print("4. Excluir produto")
+                print("5. Gerenciar Estoque")
 
                 r = input("Escolha um opção: ").strip()
 
@@ -49,11 +51,13 @@ def home():
                             print(f"[ERRO] {produtos}")
                     case "4":
                         delete.delete()
+                    case "5":
+                        index.home()
 
             elif tipo == "comum":
                 print(f"Olá, {sessao['nome']}")
 
-                r = input("Escolha um opção: ")
+                r = input("Escolha uma opção: ")
             else:
                 print("Tipo de usuário não encontrado")
                 return

@@ -1,5 +1,5 @@
-from view import cadastro
-from view import login
+from view.user import cadastro
+from view.user import login
 
 def index():
     while True:

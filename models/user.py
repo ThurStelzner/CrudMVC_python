@@ -14,6 +14,7 @@ class User:
         self.senhaConfirm = senhaConfirm
         self.criado_em = criado_em or datetime.now()
         self.id = id
+        pass
 
     def create(self): # depois adicionar o conf senha
         conn = None
