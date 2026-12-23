@@ -40,7 +40,6 @@ def home():
                         if ok:
                             for produto in produtos:
                                 print("=" * 30)
-                                print(f"ID: {produto['id_produto']}")
                                 print(f"Nome: {produto['nome']}")
                                 print(f"Descrição: {produto['descricao']}")
                                 print(f"Preço: {produto['preco']}")

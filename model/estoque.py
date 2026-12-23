@@ -31,14 +31,35 @@ class Estoque:
         except Exception as e:
             raise Exception("Erro ao inserir produto ao estoque.")
 
-    def readAll(self):
+    def update(self):
         conn = None
         try:
             conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
+            cursor.execute("SELECT id_estoque FROM estoque WHERE id_estoque = %s", 
+                        (self.id_estoque,),)
+
+            if cursor.fetchone() is None:
+                raise ValueError("Produto não encontrado.")
+
+            sql = "UPDATE estoque SET quantidade = %s WHERE id_estoque = %s"
+
+            valores = [self.quantidade, self.id_estoque]
+
+            cursor.execute(sql, valores)
+            conn.commit()
+        except Exception as e:
+            raise Exception("Não foi possível atualizar produto em estoque.") from e
+
+    def readAll(self):
+        conn = None
+        try:
+            conn = conexao.conectarBanco()
+            cursor = conn.cursor(dictionary=True)
+
             sql = """
-                SELECT e.*, p.nome 
+                SELECT e.*, p.nome, p.preco
                 FROM estoque AS e
                 INNER JOIN produto AS p
                 ON e.id_produto = p.id_produto

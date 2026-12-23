@@ -10,6 +10,15 @@ class EstoqueController:
         except Exception as e:
             return False, str(e)
 
+    def update(self, id_estoque, quantidade):
+        estoque = Estoque(id_estoque=id_estoque, quantidade=quantidade)
+
+        try:
+            estoque.update()
+            return True, "Estoque atualizado com sucesso!"
+        except Exception as e:
+            return False, str(e)
+
     def readAll(self):
         try:
             estoque = Estoque().readAll()

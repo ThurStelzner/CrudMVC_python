@@ -1,10 +1,14 @@
 from view.estoque import cadastro
+from view.estoque import update
+from controller.estoqueController import EstoqueController
 
 def home():
     while True:
         try:
             print("=====ESTOQUE=====")
             print("1. Inserir produto ao estoque")
+            print("2. Atualizar produtos em estoque")
+            print("3. Listar produtos em estoque")
             print("=" * 17)
 
             r = input("Escolha uma opção: ").strip()
@@ -12,6 +16,18 @@ def home():
             match r:
                 case "1":
                     cadastro.cadastro()
+                case "2":
+                    update.update()
+                case "3":
+                    ok, estoque = EstoqueController().readAll()
+
+                    if ok:
+                        for item in estoque:
+                            print("-" * 70)
+                            print(f"Nome: {item['nome']} | Quantidade: {item['quantidade']} | Preço(uni): R${item['preco']} | Total: R${item['preco'] * item['quantidade']} | Criado Em: {item['criado_em']}")
+                            print("-" * 70)
+                    else:
+                        print(f"[ERRO] {estoque}")
         except Exception as e:
             print(f"[ERRO] Erro inesperado: {e}")
 
