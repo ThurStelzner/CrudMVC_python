@@ -15,12 +15,19 @@ class Estoque:
             conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
-            cursor.execute("SELECT id_produto FROM produto WHERE id_produto = %s", 
-                        (self.id_produto,),
-                        )
+            cursor.execute("""
+                SELECT p.*
+                FROM produto AS p
+                LEFT JOIN estoque AS e ON e.id_produto = p.id_produto
+                WHERE p.id_produto = %s
+                AND e.id_produto IS NULL
+            """, (self.id_produto,))
 
             if cursor.fetchone() == None:
                 raise ValueError("Produto não encontrado.")
+
+            if self.quantidade <= 0:
+                raise ValueError("Quantidade tem que ser maior do que 0.")
 
             sql = "INSERT INTO estoque (id_produto, quantidade, criado_em) VALUES (%s, %s, %s)"
 
@@ -29,7 +36,7 @@ class Estoque:
             cursor.execute(sql, valores)
             conn.commit()
         except Exception as e:
-            raise Exception("Erro ao inserir produto ao estoque.")
+            raise Exception("Erro ao inserir produto ao estoque.") from e
         finally:
             if conn is not None:
                 cursor.close()
@@ -41,11 +48,19 @@ class Estoque:
             conn = conexao.conectarBanco()
             cursor = conn.cursor()
 
-            cursor.execute("SELECT id_estoque FROM estoque WHERE id_estoque = %s", 
-                        (self.id_estoque,),)
+            cursor.execute("""
+                        SELECT p.*
+                        FROM produto AS p
+                        LEFT JOIN estoque AS e ON e.id_produto = p.id_produto
+                        WHERE p.id_produto = %s
+                        AND e.id_produto IS NULL
+                    """, (self.id_produto,))
 
             if cursor.fetchone() is None:
                 raise ValueError("Produto não encontrado.")
+
+            if self.quantidade <= 0:
+                raise ValueError("Quantidade tem que ser maior do que 0.")
 
             sql = "UPDATE estoque SET quantidade = %s WHERE id_estoque = %s"
 
@@ -94,7 +109,7 @@ class Estoque:
             cursor = conn.cursor(dictionary=True)
 
             sql = """
-                SELECT e.*, p.nome, p.preco
+                SELECT e.*, p.nome, p.preco, p.descricao
                 FROM estoque AS e
                 INNER JOIN produto AS p
                 ON e.id_produto = p.id_produto
@@ -106,6 +121,29 @@ class Estoque:
             return estoque
         except Exception as e:
             raise Exception("Erro ao listar estoque.") from e
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()
+
+    def readProducts(self):
+        conn = None
+        try:
+            conn = conexao.conectarBanco()
+            cursor = conn.cursor(dictionary=True)
+
+            sql = """
+                SELECT p.*, u.nome AS nome_usuario
+                FROM produto AS p
+                INNER JOIN usuario AS u ON u.id_usuario = p.id_usuario
+                LEFT JOIN estoque AS e ON e.id_produto = p.id_produto
+                WHERE e.id_produto IS NULL
+            """
+
+            cursor.execute(sql)
+            return cursor.fetchall()
+        except Exception as e:
+            raise Exception("Erro ao listar produtos.") from e
         finally:
             if conn is not None:
                 cursor.close()

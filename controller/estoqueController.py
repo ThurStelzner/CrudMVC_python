@@ -34,3 +34,10 @@ class EstoqueController:
             return True, estoque
         except Exception as e:
             return False, str(e)
+
+    def readProducts(self):
+        try:
+            produtos = Estoque().readProducts()
+            return True, produtos
+        except Exception as e:
+            return False, str(e)

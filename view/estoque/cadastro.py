@@ -1,13 +1,12 @@
 from controller.estoqueController import EstoqueController
-from controller.produtoController import ProdutoController
 
 def cadastro():
     while True:
         try:
-            ok, produtos = ProdutoController().readAll()
+            ok, produtos = EstoqueController().readProducts()
             
             if not produtos:
-                print(f"[ALERTA] Nenhum produto cadastrado ainda.")
+                print(f"[ALERTA] Nenhum produto encontrado.")
                 return
 
             if ok:

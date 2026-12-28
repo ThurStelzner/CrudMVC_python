@@ -5,6 +5,7 @@ from view.produto import cadastro
 from view.produto import update
 from view.produto import delete
 from view.estoque import index
+from view.venda import lista
 
 def home():
     while True:
@@ -22,6 +23,7 @@ def home():
                 print("3. Listar produtos")
                 print("4. Excluir produto")
                 print("5. Gerenciar Estoque")
+                print("0. Sair")
 
                 r = input("Escolha uma opção: ").strip()
 
@@ -53,13 +55,27 @@ def home():
                         delete.delete()
                     case "5":
                         index.home()
+                    case "0":
+                        print("Saindo...")
+                        sessao['id_usuario'] = None
+                        sessao['nome'] = None
+                        sessao['email'] = None
+                        sessao['criado_em'] = None
+                        return 
                     case _:
                         print("[ERRO] Opção inválida.")
 
             elif tipo == "comum":
                 print(f"Olá, {sessao['nome']}")
+                print("1. Ver todos os produtos.")
 
                 r = input("Escolha uma opção: ")
+
+                match r:
+                    case "1":
+                        lista.lista()
+                    case _:
+                        print("[ERRO] Opção inválida.")
             else:
                 print("Tipo de usuário não encontrado")
                 return
