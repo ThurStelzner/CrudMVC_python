@@ -6,6 +6,7 @@ from view.produto import update
 from view.produto import delete
 from view.estoque import index
 from view.venda import lista
+from view.venda import venda
 
 def home():
     while True:
@@ -68,12 +69,23 @@ def home():
             elif tipo == "comum":
                 print(f"Olá, {sessao['nome']}")
                 print("1. Ver todos os produtos.")
+                print("2. Meu carrinho / finalizar compra.")
+                print("0. Sair.")
 
                 r = input("Escolha uma opção: ")
 
                 match r:
                     case "1":
                         lista.lista()
+                    case "2":
+                        venda.carrinho()
+                    case "0":
+                        print("Saindo...")
+                        sessao['id_usuario'] = None
+                        sessao['nome'] = None
+                        sessao['email'] = None
+                        sessao['criado_em'] = None
+                        return 
                     case _:
                         print("[ERRO] Opção inválida.")
             else:

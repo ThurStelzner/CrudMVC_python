@@ -49,12 +49,10 @@ class Estoque:
             cursor = conn.cursor()
 
             cursor.execute("""
-                        SELECT p.*
-                        FROM produto AS p
-                        LEFT JOIN estoque AS e ON e.id_produto = p.id_produto
-                        WHERE p.id_produto = %s
-                        AND e.id_produto IS NULL
-                    """, (self.id_produto,))
+                        SELECT * 
+                        FROM estoque
+                        WHERE id_estoque = %s
+                    """, (self.id_estoque,))
 
             if cursor.fetchone() is None:
                 raise ValueError("Produto não encontrado.")
@@ -69,7 +67,7 @@ class Estoque:
             cursor.execute(sql, valores)
             conn.commit()
         except Exception as e:
-            raise Exception("Não foi possível atualizar produto em estoque.") from e
+            raise e
         finally:
             if conn is not None:
                 cursor.close()
@@ -144,6 +142,30 @@ class Estoque:
             return cursor.fetchall()
         except Exception as e:
             raise Exception("Erro ao listar produtos.") from e
+        finally:
+            if conn is not None:
+                cursor.close()
+                conn.close()
+
+    def buscar(self, item):
+        conn = None
+        try:
+            conn = conexao.conectarBanco()
+            cursor = conn.cursor(dictionary=True)
+
+            sql = """
+                SELECT e.*, p.nome, p.descricao, p.preco
+                FROM estoque AS e
+                INNER JOIN produto AS p ON e.id_produto = p.id_produto
+                WHERE nome LIKE %s
+            """
+
+            cursor.execute(sql, (f"%{item}%",))
+            produtos = cursor.fetchall()
+
+            return produtos
+        except Exception as e:
+            raise e
         finally:
             if conn is not None:
                 cursor.close()

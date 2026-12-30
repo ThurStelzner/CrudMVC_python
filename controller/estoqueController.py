@@ -41,3 +41,10 @@ class EstoqueController:
             return True, produtos
         except Exception as e:
             return False, str(e)
+
+    def buscar(self, item):
+        try:
+            produtos = Estoque().buscar(item=item)
+            return True, produtos
+        except Exception as e:
+            return False, str(e)

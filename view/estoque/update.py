@@ -29,6 +29,7 @@ def update():
                 return
             else:
                 print(f"[ERRO] {msg}")
+                return
         except ValueError:
             print(f"[ERRO] Valor inválido.")
 

@@ -1,5 +1,7 @@
 from view.user import cadastro
 from view.user import login
+from controller.vendaController import VendaController
+from functions.conexao import sessao
 
 def index():
     while True:
@@ -22,8 +24,28 @@ def index():
             else:
                 print("[ERRO] Opção inválida.")
         except KeyboardInterrupt:
-            print("\nSaindo...")
-            break
+            ok, estado = VendaController().getEstado(sessao['id_usuario'])
+
+            if not ok:
+                print(f"\n[ERRO] {estado}")
+                break
+
+            if estado == "Pendente":
+                print("[ALERTA] Você ainda não finalizou a compra do seu carrinho, \nquando fechar será cancelada, tem certeza disso? (S/N)")
+                r = input("").strip().upper()
+                if r == "S":
+                    ok, msg = VendaController().cancelamento(sessao['id_usuario'])
+                    if ok:
+                        print("\nSaindo...")
+                    else:
+                        print(f"\n[ERRO] {msg}")
+                    break
+                else:
+                    print("Voltando...")
+                    continue
+            else:
+                print("\nSaindo...")
+                break
 
 if __name__ == "__main__":
     index()
